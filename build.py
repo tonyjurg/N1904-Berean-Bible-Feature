@@ -12,6 +12,9 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_URL = "https://bereanbible.com/bsb.txt"
+CONVERTER_SOURCE = "https://github.com/tonyjurg/N1904-Berean-Bible-Feature"
+CONVERTER_VERSION = "1.0"
+CONVERTERS = "Tony Jurg"
 REFERENCE = re.compile(r"^(.+?) (\d+):(\d+)$")
 
 
@@ -101,6 +104,9 @@ def render_feature(nodes: list[tuple[int, tuple[str, int, int]]], verses: dict[t
         "@license=Public Domain\n"
         "@licenseUrl=https://berean.bible/terms.htm\n"
         "@source=https://bereanbible.com/bsb.txt and publisher footnotes listed in data/verse-exceptions.json\n"
+        f"@convertersource={CONVERTER_SOURCE}\n"
+        f"@converterVersion={CONVERTER_VERSION}\n"
+        f"@converters={CONVERTERS}\n"
         "@valueType=str\n"
         "@version=1.0.0\n\n"
     )
