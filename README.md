@@ -14,6 +14,8 @@ The first run downloads the [publisher's plain-text BSB](https://bereanbible.com
 
 The script checks the node count and stops if any node lacks text or if the publisher changes wording used in a split. The output has one row per N1904 verse node. N1904 has two separate nodes labelled 1 Peter 4:1; both receive the same BSB verse text.
 
+The feature header identifies the N1904-TF v1.0.0 core dataset and records the conversion date and time in UTC as `@conversionDateAndTime`. Each build updates that timestamp. Pass `--conversion-time 2026-12-15T12:00:00Z` to reproduce a specific header exactly.
+
 ## Four reference differences
 
 The BSB main text and N1904 do not divide every passage the same way. [data/verse-exceptions.json](data/verse-exceptions.json) records the exact wording and source for these four nodes:

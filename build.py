@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -15,6 +16,9 @@ SOURCE_URL = "https://bereanbible.com/bsb.txt"
 CONVERTER_SOURCE = "https://github.com/tonyjurg/N1904-Berean-Bible-Feature"
 CONVERTER_VERSION = "1.0"
 CONVERTERS = "Tony Jurg"
+CORE_DATA = "N1904-TF"
+CORE_DATA_URL = "https://github.com/CenterBLC/N1904"
+CORE_DATA_VERSION = "1.0.0"
 REFERENCE = re.compile(r"^(.+?) (\d+):(\d+)$")
 
 
@@ -93,7 +97,7 @@ def align_exceptions(verses: dict[tuple[str, int, int], str], path: Path) -> Non
         verses[key] = item["text"]
 
 
-def render_feature(nodes: list[tuple[int, tuple[str, int, int]]], verses: dict[tuple[str, int, int], str]) -> str:
+def render_feature(nodes: list[tuple[int, tuple[str, int, int]]], verses: dict[tuple[str, int, int], str], conversion_time: str) -> str:
     missing = [key for _, key in nodes if key not in verses]
     if missing:
         raise ValueError(f"Unmapped N1904 verses: {missing}")
@@ -107,6 +111,10 @@ def render_feature(nodes: list[tuple[int, tuple[str, int, int]]], verses: dict[t
         f"@convertersource={CONVERTER_SOURCE}\n"
         f"@converterVersion={CONVERTER_VERSION}\n"
         f"@converters={CONVERTERS}\n"
+        f"@coreData={CORE_DATA}\n"
+        f"@coreDataUrl={CORE_DATA_URL}\n"
+        f"@coreDataVersion={CORE_DATA_VERSION}\n"
+        f"@conversionDateAndTime={conversion_time}\n"
         "@valueType=str\n"
         "@version=1.0.0\n\n"
     )
@@ -120,11 +128,13 @@ def main() -> None:
     parser.add_argument("--nodes", type=Path, default=ROOT / "data/n1904-verses.tsv")
     parser.add_argument("--exceptions", type=Path, default=ROOT / "data/verse-exceptions.json")
     parser.add_argument("--output", type=Path, default=ROOT / "tf/1.0.0/bsbtext.tf")
+    parser.add_argument("--conversion-time", help="UTC ISO 8601 date and time for a reproducible @conversionDateAndTime value")
     args = parser.parse_args()
     nodes = load_nodes(args.nodes)
     verses = parse_source(source_text(args.source, args.refresh))
     align_exceptions(verses, args.exceptions)
-    output = render_feature(nodes, verses)
+    conversion_time = args.conversion_time or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    output = render_feature(nodes, verses, conversion_time)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(output, encoding="utf-8", newline="\n")
     print(f"Wrote {len(nodes)} N1904 verses to {args.output}")
