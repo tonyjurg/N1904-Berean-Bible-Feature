@@ -29,6 +29,10 @@ The BSB main text and N1904 do not divide every passage the same way. [data/vers
 
 For the two split verses, the text is removed from the earlier node, so it is not shown twice. The footnote rows are **BSB footnote readings**, not verses in the BSB's main text. This distinction matters when comparing translations.
 
+## AI-assisted development
+
+OpenAI Codex assisted in the development of this repository.
+
 ## Provenance
 
 The [BSB terms](https://berean.bible/terms.htm) dedicate the translation and publisher downloads to the public domain. The verse-node map is derived from [N1904-TF](https://github.com/CenterBLC/N1904), whose MIT notice is included in [N1904-LICENSE.md](N1904-LICENSE.md). The generator code is MIT licensed; see [LICENSE](LICENSE).
