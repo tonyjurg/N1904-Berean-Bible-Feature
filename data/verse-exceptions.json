@@ -1,0 +1,32 @@
+{
+  "footnotes": [
+    {
+      "reference": "Mark 16:99",
+      "text": "But they quickly reported all these instructions to Peter’s companions. Afterward, Jesus Himself, through them, sent out from east to west the sacred and imperishable proclamation of eternal salvation. Amen.",
+      "source": "https://biblehub.com/bsb/mark/16.htm",
+      "note": "BSB footnote on Mark 16:8 (shorter ending)"
+    },
+    {
+      "reference": "John 5:4",
+      "text": "For from time to time an angel descended into the pool and stirred the water. As soon as it was stirred, the first to enter the pool would be healed of his disease.",
+      "source": "https://biblehub.com/bsb/john/5.htm",
+      "note": "BSB footnote on John 5:3 (textual variant)"
+    }
+  ],
+  "splits": [
+    {
+      "source_reference": "3 John 1:14",
+      "target_reference": "3 John 1:15",
+      "target_text": "Peace to you. The friends here send you greetings. Greet each of our friends there by name.",
+      "source": "https://biblehub.com/bsb/3_john/1.htm",
+      "note": "BSB includes N1904 verse 15 in its verse 14"
+    },
+    {
+      "source_reference": "Revelation 12:17",
+      "target_reference": "Revelation 12:18",
+      "target_text": "And the dragon stood on the shore of the sea.",
+      "source": "https://biblehub.com/bsb/revelation/12.htm",
+      "note": "BSB includes N1904 verse 18 in its verse 17"
+    }
+  ]
+}
