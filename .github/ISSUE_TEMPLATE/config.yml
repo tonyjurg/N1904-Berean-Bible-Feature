@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://tonyjurg.github.io/N1904-Berean-Bible-Feature/
+    about: Read the documentation before opening an issue.
+  - name: Repository
+    url: https://github.com/tonyjurg/N1904-Berean-Bible-Feature/
+    about: View the project source, README, and examples.
